@@ -37,7 +37,9 @@ Versión 1.3 y posteriores- Antes de combinar: DBV_CORREO«EMAIL»DBV_FIN  despu
 Versiones 1.2 y anteriores - Antes de combinar: ´«CONTRASENA»´  y después de combinar: ´DavidSecreto´
 Versión 1.3 y posteriores- Antes de combinar: DBV_CONTRA«CONTRASENA»DBV_FIN  después de combinar: DBV_CONTRADavidSecretoDBV_FIN
 
-4. Solo disponible desde la versión 2.0 está la fecha de retraso de envío: DBV_FECHA«FECHA»DBV_FIN después de combinar DBV_FECHA12/23/2021 8:07:00 PMDBV_FIN
+4. Solo disponible desde la versión 2.0 está la fecha de retraso de envío: `DBV_FECHA«FECHA»DBV_FIN` después de combinar `DBV_FECHA12/23/2021 8:07:00 PMDBV_FIN`
+
+5. **(Nuevo en v2.1)** Adjunto individual opcional por destinatario: `DBV_ADJUNTO«ARCHIVO»DBV_FIN` (puede ser una ruta completa o un nombre de archivo relativo a la carpeta destino, por ejemplo `DBV_ADJUNTOcorreccion_alumno1.pdfDBV_FIN`).
  
 ## Usando DBV Combinar Correspondencia
 Una vez generado el archivo único que contendrá todos los documentos independientes, se puede usar la herramienta. Veremos a continuación los distintos campos de la misma con sus variaciones. 
@@ -67,7 +69,7 @@ Si se selecciona el checkbox nombre archivos personalizados, se desabilita el ca
 Si se mantiene el checkbox "Enviar correo" desabilitado no se envía ningún correo. 
 Si se activa, el módulo de inteligencia artificial (ahora todo el mundo mete inteligencia artificial por todas partes ;) busca las cuentas que tenga el usuario en el Outlook del PC, para ello es requisito tener Outlook instalado con al menos una cuenta válida y haría falta que se hubiera iniciado, para que Word pudiera conectar con la Aplicación de Outlook (aunque esté en segundo plano).  Habrá que seleccionar en el desplegable la cuenta desde la que se quieren enviar los correos.
 
-Opcionalmente se pueden añadir adjuntos que serán comunes a todos los correos. Esto se hará con el icono de añadir adjuntos (cuando se abre el cuadro de diálogo se puede realizar una selección múltiple de archivos usando ctrl o mayusculas). También hay un icono para borrar todos los adjuntos seleccionados.
+Opcionalmente se pueden añadir adjuntos que serán comunes a todos los correos. Esto se hará con el icono de añadir adjuntos (cuando se abre el cuadro de diálogo se puede realizar una selección múltiple de archivos usando ctrl o mayusculas). También hay un icono para borrar todos los adjuntos seleccionados. Además, desde la versión **2.1**, puedes añadir un adjunto individual diferente para cada destinatario con `DBV_ADJUNTO...DBV_FIN` y activar la casilla **"Solo guardar en Borradores"** para revisar los correos en Outlook antes de enviarlos.
 
 Los correos se enviarán a las direcciones que aparezcan en el documento, al igual que en el caso del nombre llevará una codificación con DBV_CORREO  DBV_FIN. Ejemplo:  DBV_CORREOcursodbv@mailinator.comDBV_FIN (para más información ver apartado de "preparación de documento combinado")
 
@@ -96,7 +98,7 @@ En la ventana de dos fases aparece además el atributo extensión que se comenta
 ![Fase 2](Imagenes/Fases-2.jpg)
 1. Para cada fase se necesita un documento combinado que puede ser el mismo o diferente (la única diferencia serán los atributos combinados que se pongan en cada fase). De los 4 atributos posibles DBV_NOMBRE,DBV_CORREO,DBV_CONTRA, DBV_FECHA en la primera fase solo se utilizarán: DBV_NOMBRE y DBV_CONTRA (si estuvieran). Por lo que el documento combinado podría tener sólo esos dos. 
    En la segunda fase solo se necesita DBV_NOMBRE,DBV_CORREO y DBV_FECHA (si estuvieran).
-   Si se reutiliza el mismo documento combinado deber tener todos los atributos como cuando se creó. (ya que al combinarlos se eliminan, pulsando ctrl+Z varias veces en el documento se vuelve al estado de generación original)
+   Si se reutiliza el mismo documento combinado deber tener todos los atributos como cuando se creó. *(Desde la versión **2.1**, en la Fase 2 las etiquetas se leen sin borrarse, por lo que el documento combinado permanece intacto y reutilizable sin necesidad de pulsar `Ctrl+Z`.)*
 2. FASE 1. Se coge el documento combinado, se seleccionan los parámetros de la aplicación y se pulsa el botón "Fase 1. Generación". Con esto tendremos una lista de ficheros generados en la carpeta indicada.
 3. Para firmarlos fuera de la aplicación se puede usar  [Autofirma](https://firmaelectronica.gob.es/Home/Descargas.html). Arrastrando todos los ficheros a la zona gris, se firmarán electrónicamente con el certificado que tengamos en el equipo y se generaran ficheros con el mismo nombre con la extensión signed.
 ![Autofirma](Imagenes/Autofirma1.jpg)

@@ -1,5 +1,21 @@
 # Control de Versiones
 
+06/12/2026 - V2.1
+
+        - Código fuente completamente abierto (GPL v3.0): la plantilla `.dotm` se distribuye sin contraseña en las macros y los módulos VBA se versionan directamente en la carpeta `src/` (`DBVMacros.bas`, `FCombinarCorrespondencia.frm`, `ThisDocument.cls`).
+
+        - Corrección de bugs críticos en la lectura de etiquetas (`DBV_NOMBRE`, `DBV_CORREO`, `DBV_CONTRA`, `DBV_FECHA`): las búsquedas se acotan al rango de páginas de cada documento en cualquier orden, se limpian espacios/saltos con `Trim()`, y en Fase 2 (`EnviarFirmados`) las marcas se leen sin borrarlas para mantener intacto el documento combinado.
+
+        - Validaciones previas antes de enviar con Outlook (carpeta, dirección de correo, existencia de archivos y verificación de cuenta activa) y mensajes de error claros con `Err.Description`.
+
+        - Nueva etiqueta opcional `DBV_ADJUNTO...DBV_FIN` para adjuntar un archivo individual diferente a cada destinatario (ruta absoluta o relativa a la carpeta destino).
+
+        - Nuevo modo de seguridad "Solo guardar en Borradores" (`.Save` en lugar de `.Send`) para revisar los correos en Outlook antes del envío masivo.
+
+        - Lavado de cara moderno (*Flat UI* con tipografía Segoe UI y consola oscura en Consolas) manteniendo 100% la distribución y compatibilidad con los videotutoriales existentes.
+
+        - Correcciones menores: rango de horas `00`–`23`, texto de consola en Fase 2, enlace de Ayuda a GitHub Pages y corrección de errata en el pie de página de los correos.
+
 24/12/2021 - V2.0
 
         - Permite trabajar en dos fases. Una de generación de los documentos, que pueden ser firmados externamente, y una segunda que permite enviar los documentos generados.

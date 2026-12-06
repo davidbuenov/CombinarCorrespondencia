@@ -13,9 +13,11 @@
  11. Si se utiliza exportación a word, el número de páginas se selecciona automáticamente (usando las secciones)
  12. Se dispone de una consola para obtener información sobre proceso, errores y resultado.
  13. Se pueden separar la generación y el envío de los documentos en 2 Fases. Esto permite que se firmen externamente los documentos, por ejemplo, con portafirmas, y una vez que estén firmados que se envíen. 
- 14. Permite el envío retrasado de los correos. De forma general, usando una fecha y hora para todos los correos o de forma personalizada con la nueva etiqueta DBVFECHA.
+ 14. Permite el envío retrasado de los correos. De forma general, usando una fecha y hora para todos los correos o de forma personalizada con la nueva etiqueta `DBV_FECHA...DBV_FIN`.
+ 15. **(Nuevo en v2.1)** Permite adjuntar un archivo individual distinto por destinatario con la etiqueta opcional `DBV_ADJUNTO...DBV_FIN` (ruta absoluta o relativa a la carpeta destino).
+ 16. **(Nuevo en v2.1)** Modo de seguridad **"Solo guardar en Borradores"** para revisar los correos en Outlook antes del envío masivo, mejoras de estabilidad en la lectura de etiquetas (sin borrarlas en Fase 2) e interfaz renovada *Flat UI*.
 
-A partir de la versión 2.0 se entrega como una macro autofirmada para darle mayor seguridad al usuario.
+A partir de la versión 2.1 el código fuente VBA se distribuye completamente abierto (licencia GPL v3.0) tanto en la plantilla `.dotm` (sin contraseña en las macros) como en la carpeta [`src/`](src/) (`DBVMacros.bas`, `FCombinarCorrespondencia.frm`, `ThisDocument.cls`). Consulta el [Control de Versiones](ControlVersiones.md) para ver todos los cambios.
 
   Los apartados principales son:
  
